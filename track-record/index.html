@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <!--
   DRAFT: /track-record page for adaptivstudios.com
   Base styles are copied from the live index.html so the page matches.
@@ -21,15 +21,19 @@
 -->
 <style>
   :root{
-    --bg:#1A1A1A;
-    --bg-2:#111111;
-    --card:#222222;
-    --line:#333333;
-    --line-2:#2A2A2A;
-    --orange:#FF5500;
+    --bg:#FFFFFF;        /* light body */
+    --bg-2:#F4F4F2;      /* alternate bands */
+    --card:#F7F7F6;
+    --line:#E2E2E0;
+    --line-2:#ECECEA;
+    --orange:#FF5500;    /* fills, bars, large type */
     --orange-hi:#FF6A1F;
-    --text:#F5F5F5;
-    --muted:#9A9A9A;
+    --orange-ink:#C94300;/* orange for small text on white */
+    --text:#1A1A1A;
+    --muted:#5E5E5E;
+    --ink:#1A1A1A;
+    --sub:#444444;
+    --soft:#6B6B6B;
     --sans:"Inter","Helvetica Neue",Arial,sans-serif;
     --display:"Exo 2","Inter",sans-serif;
     --mono:"Space Mono",ui-monospace,Menlo,monospace;
@@ -40,11 +44,14 @@
   ::selection{background:var(--orange);color:var(--bg)}
   a{color:inherit}
   .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-ink)}
   .logo{display:block;color:var(--orange)}
   .logo svg{display:block;height:100%;width:auto}
   h1,h2,h3,.btn,.worked ul,.proof b{font-family:var(--display)}
   :focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+
+  /* dark scopes (header, footer) */
+  header.site,footer{--bg:#1A1A1A;--bg-2:#111111;--card:#222222;--line:#333333;--line-2:#2A2A2A;--text:#F5F5F5;--muted:#9A9A9A;--orange-ink:#FF5500;color:var(--text)}
 
   /* header */
   header.site{position:sticky;top:0;z-index:20;background:rgba(26,26,26,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -54,11 +61,11 @@
   nav.main a{text-decoration:none;color:var(--muted);transition:color .15s}
   nav.main a:hover{color:var(--text)}
   nav.main a[aria-current]{color:var(--text)}
-  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:var(--bg);font-weight:700;font-size:15px;text-decoration:none;padding:12px 20px;border:0;border-radius:3px;cursor:pointer;font-family:inherit;transition:background .15s}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;padding:12px 20px;border:0;border-radius:3px;cursor:pointer;font-family:inherit;transition:background .15s}
   .btn:hover{background:var(--orange-hi)}
   .btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
   .btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--muted)}
-  nav.main .btn{color:var(--bg)}
+  nav.main .btn{color:var(--ink)}
   .menu-btn{display:none;background:none;border:0;color:var(--text);padding:8px;cursor:pointer}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);flex:none}
   nav.main a.offer{color:var(--text);display:inline-flex;align-items:center;gap:8px}
@@ -74,7 +81,7 @@
   .hero h1 span{color:var(--orange)}
   .hero h1 i{display:block;font-style:normal;white-space:nowrap}
   @media (max-width:400px){.hero h1{font-size:8.4vw}}
-  .hero .lede{font-size:clamp(18px,2vw,21px);font-weight:300;color:#C8C8C8;max-width:560px}
+  .hero .lede{font-size:clamp(18px,2vw,21px);font-weight:300;color:var(--sub);max-width:560px}
   .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
   .hero .cta .btn{padding:15px 24px;font-size:16px}
   .hero .eyebrow{display:block;margin-bottom:24px}
@@ -98,13 +105,13 @@
   .head .eyebrow{display:block;margin-bottom:18px}
 
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
-  .tags span{font-family:var(--mono);font-size:11.5px;color:#BDBDBD;border:1px solid var(--line);padding:4px 8px;border-radius:2px}
+  .tags span{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:4px 8px;border-radius:2px}
 
   .services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
   .svc{padding:36px 32px 40px 0;border-bottom:1px solid var(--line)}
   .svc+.svc{padding-left:32px;border-left:1px solid var(--line)}
   .svc .kind{display:flex;align-items:center;gap:10px;color:var(--orange)}
-  .svc .kind span{font-size:15px;font-weight:500;color:#8A8A8A}
+  .svc .kind span{font-size:15px;font-weight:500;color:var(--soft)}
   .svc h3{font-size:24px;font-weight:600;letter-spacing:-.01em;margin:18px 0 12px;line-height:1.15}
   .svc p{color:var(--muted);font-size:16px}
 
@@ -119,16 +126,16 @@
 
   .partners{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
   .partner{background:var(--card);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;transition:border-color .2s}
-  .partner:hover{border-color:#4a4a4a}
+  .partner:hover{border-color:#BDBDBD}
   .partner .top{padding:32px 30px 28px;flex:1}
   .partner .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
-  .mono-av{width:44px;height:44px;border-radius:3px;background:rgba(255,85,0,.12);color:var(--orange);font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:15px}
+  .mono-av{width:44px;height:44px;border-radius:3px;background:rgba(255,85,0,.12);color:var(--orange-ink);font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:15px}
   .partner .disc{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .partner h3{font-size:26px;font-weight:600;letter-spacing:-.015em}
-  .partner .role{color:var(--orange);font-size:15px;font-weight:500;margin:2px 0 16px}
+  .partner .role{color:var(--orange-ink);font-size:15px;font-weight:500;margin:2px 0 16px}
   .partner p{color:var(--muted);font-size:15.5px}
-  .partner .foot{border-top:1px solid var(--line);padding:16px 30px;font-family:var(--mono);font-size:12px;color:#BDBDBD;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .partner .foot em{font-style:normal;color:var(--orange)}
+  .partner .foot{border-top:1px solid var(--line);padding:16px 30px;font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .partner .foot em{font-style:normal;color:var(--orange-ink)}
 
   .verdict{margin-top:56px;padding-top:32px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
   .verdict p{font-family:var(--display);font-size:clamp(22px,2.4vw,30px);font-weight:600;line-height:1.2;max-width:680px}
@@ -154,7 +161,7 @@
   /* ---------- track record (page-specific) ---------- */
   .split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,4vw,56px);align-items:start}
   .shot{border:1px dashed var(--line);border-radius:4px;background:var(--card);aspect-ratio:16/7;display:grid;place-items:center;text-align:center;padding:24px;font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.6}
-  .shot b{display:block;color:#BDBDBD;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px;margin-bottom:6px}
+  .shot b{display:block;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px;margin-bottom:6px}
   .shot.tall{aspect-ratio:4/3}
   .shots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
   .shots .shot{aspect-ratio:4/3}
@@ -178,6 +185,9 @@
   .ctaband p{color:var(--muted);margin-top:16px;max-width:460px}
   .ctaband .cta{display:flex;gap:12px;flex-wrap:wrap}
   .ctaband .cta .btn{padding:15px 24px;font-size:16px}
+
+  /* cards on grey bands go white */
+  section.dark .partner,section.dark .price{background:#FFFFFF}
 
   @media (max-width:960px){
     .services,.partners{grid-template-columns:1fr}
@@ -205,6 +215,11 @@
     .shots,.pics{grid-template-columns:1fr}
     footer .meta{text-align:left}
   }
+
+  /* ---------- type: light + bold contrast ---------- */
+  .hero h1 i:first-child{font-weight:300;letter-spacing:-.03em}
+  h2{font-weight:300}
+  h2 span,h2 b{font-weight:700}
 </style>
 </head>
 <body>
