@@ -380,6 +380,18 @@
   /* ---------- team band iteration 3: subtle, orange only at the edge ---------- */
   .teamband{background:radial-gradient(ellipse 38% 85% at 100% 100%,rgba(255,85,0,.22) 0%,rgba(255,85,0,.08) 45%,rgba(255,85,0,0) 75%),linear-gradient(119.3deg,#fbfaf9 0%,#fdf6f2 100%)}
   nav.main a[aria-current]{color:var(--text)}
+
+  /* ---------- services: four disciplines ---------- */
+  .disc-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .disc{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:clamp(28px,3.2vw,40px)}
+  .disc .kind{color:var(--orange)}
+  .disc h3{font-size:clamp(30px,3vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.05;margin-top:18px}
+  .disc em{display:block;font-style:normal;font-family:var(--display);font-weight:300;font-size:clamp(20px,1.9vw,24px);line-height:1.25;margin-top:8px}
+  .disc p{color:var(--muted);font-size:16px;margin-top:14px;max-width:480px}
+  .disc ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .disc li{font-size:14.5px;padding-left:14px;position:relative}
+  .disc li::before{content:"";position:absolute;left:0;top:11px;width:7px;height:1.5px;background:var(--orange)}
+  @media (max-width:760px){.disc-grid,.disc ul{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -466,28 +478,38 @@
   <section class="block" id="services">
     <div class="wrap">
       <div class="head">
-        <div><h2>What each discipline <b>covers.</b></h2></div>
-        <p>Anyone can now generate an app or print a prototype in an afternoon. Knowing what to keep, how to make it, and whether a real person can use it safely still takes experience. Startups usually can't hire that full-time. That's the gap we fill.</p>
+        <div><h2>Services, <b>discipline by discipline.</b></h2></div>
+        <p>Four disciplines under one roof. Bring us in for one, or let them work together on the whole product.</p>
       </div>
-      <div class="services">
-        <div class="svc">
-          <div class="kind"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></svg><span>Software</span></div>
-          <h3>Product &amp; UX design</h3>
-          <p>From a vibe-coded prototype to a product people trust. We tear it down for flow, hierarchy, and craft, then hand back fixes as working code and designs, not a slide of opinions.</p>
-          <div class="incl"><button type="button" class="more" aria-expanded="false">What's included<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="drawer"><ul><li>AI-built product review</li><li>UX &amp; UI design</li><li>Design systems</li><li>Agentic &amp; AI interfaces</li></ul></div></div>
-        </div>
-        <div class="svc">
-          <div class="kind"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Hardware</span></div>
-          <h3>Industrial design to production</h3>
-          <p>Concept sketches through production CAD, materials and finishes, then shepherding the product through tooling and overseas manufacturing. Led many times, for many companies.</p>
-          <div class="incl"><button type="button" class="more" aria-expanded="false">What's included<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="drawer"><ul><li>Concept &amp; form development</li><li>Production CAD</li><li>Color, materials &amp; finish (CMF)</li><li>Design for manufacture (DFM / ODM)</li><li>Factory &amp; supplier management</li></ul></div></div>
-        </div>
-        <div class="svc">
-          <div class="kind"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><span>People</span></div>
-          <h3>Human factors &amp; validation</h3>
-          <p>Rigorous user testing that shows whether people can actually use what you built, including formative and summative studies for FDA submissions, run in a professional usability lab.</p>
-          <div class="incl"><button type="button" class="more" aria-expanded="false">What's included<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="drawer"><ul><li>Usability testing</li><li>Formative &amp; summative studies</li><li>FDA human factors (IEC 62366, HE75)</li><li>Professional usability lab</li></ul></div></div>
-        </div>
+      <div class="disc-grid">
+        <article class="disc">
+          <div class="kind"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
+          <h3>Industrial design</h3>
+          <em>From sketch to factory.</em>
+          <p>Concept and form development through production CAD, materials and finishes, and the tooling and suppliers that make it real.</p>
+          <ul><li>Concept &amp; form development</li><li>Production CAD</li><li>Color, materials &amp; finish (CMF)</li><li>Design for manufacture (DFM / ODM)</li><li>Factory &amp; supplier management</li><li>Packaging &amp; out-of-box</li></ul>
+        </article>
+        <article class="disc">
+          <div class="kind"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></svg></div>
+          <h3>User experience</h3>
+          <em>How it works, step by step.</em>
+          <p>Research, flows, and interaction design for software, devices, and the AI features inside them, so the product makes sense the first time.</p>
+          <ul><li>User research &amp; flows</li><li>Information architecture</li><li>Interaction design</li><li>Agentic &amp; AI interfaces</li><li>Device &amp; embedded UI</li><li>AI-built product review</li></ul>
+        </article>
+        <article class="disc">
+          <div class="kind"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+          <h3>Product design</h3>
+          <em>What it looks and feels like.</em>
+          <p>Visual design and design systems that carry one language from the housing to every screen, handed off as working designs and code.</p>
+          <ul><li>UI &amp; visual design</li><li>Design systems</li><li>Prototypes &amp; working code</li><li>Hardware-to-screen design language</li><li>White-label &amp; theming</li><li>Developer handoff</li></ul>
+        </article>
+        <article class="disc">
+          <div class="kind"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></div>
+          <h3>Human factors &amp; usability</h3>
+          <em>Proof that people can use it.</em>
+          <p>Usability research and testing, from quick studies to formative and summative work for FDA submissions, run in a professional lab.</p>
+          <ul><li>Usability testing</li><li>Formative studies</li><li>Summative validation</li><li>FDA human factors (IEC 62366, HE75)</li><li>Use-related risk analysis</li><li>Professional usability lab</li></ul>
+        </article>
       </div>
     </div>
   </section>
