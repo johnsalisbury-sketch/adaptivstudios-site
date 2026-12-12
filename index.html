@@ -353,6 +353,23 @@
   section.block.vibe{padding-top:72px}
   @media (max-width:960px){.tb-head{grid-template-columns:1fr;gap:16px}.tb-grid{grid-template-columns:1fr}}
   @media (max-width:760px){.door-grid{grid-template-columns:1fr}.teamband,.doors{padding-top:72px}.hw{flex-direction:column;gap:4px}.hw b{white-space:normal}.hw i{display:none}}
+
+  /* ---------- Figma iteration: hero without CTAs, gradient team band, patterned cards ---------- */
+  .hero .wrap{padding-bottom:68px}
+  .teamband{background:linear-gradient(115.37deg,#f1f1f1 0%,#f5eeea 50%,#ffe6da 100%);padding:78px 0 98px}
+  .tb-head{display:block;margin-bottom:45px}
+  .tb-head h2{margin:0}
+  .tb-head p{max-width:812px;margin-top:14px}
+  .tb,.door{position:relative;overflow:hidden}
+  .tb .pat{position:absolute;top:-1px;right:-1px;width:155px;height:154px;pointer-events:none}
+  .door .pat{position:absolute;top:0;right:0;width:155px;height:154px;pointer-events:none}
+  .tb>*:not(.pat),.door>*:not(.pat){position:relative}
+  .tb{padding:28px}
+  .tb.feature{background:var(--orange)}
+  .tb.feature .yrs{color:#fff}
+  .tb.feature b{color:#2d2d2d}
+  .tb.feature span:not(.yrs){color:#fff}
+  .tb.feature:hover,.tb.feature:focus-visible{border-color:#2d2d2d}
 </style>
 </head>
 <body>
@@ -383,21 +400,9 @@
     <div class="wrap">
       <h1><i>Expert-led design.</i> <i>AI-<span>accelerated.</span></i></h1>
       <p class="lede">Senior partners in product, industrial design, and human factors lead every project. Our own AI, built on decades of shipping products, multiplies what they can do: more concepts explored, problems caught before costly testing, and a faster path to market.</p>
-      <div class="cta">
-        <a class="btn" href="#contact">Start a project <span aria-hidden="true">&rarr;</span></a>
-        <a class="btn ghost" href="#vibe-check">Get a second look</a>
-      </div>
+      
     </div>
   </section>
-
-  <div class="proof">
-    <div class="wrap">
-      <div><b>75+ yrs</b><span>combined practice across consumer electronics, medical devices, and payments</span></div>
-      <div><b>130+</b><span>patents held across our three partners</span></div>
-      <div><b>IDSA Gold</b><span>Motorola Talkabout, also named an IDSA Design of the Decade</span></div>
-      <div><b>FDA</b><span>human factors validation for Class II and III medical devices</span></div>
-    </div>
-  </div>
 
   <section class="teamband" aria-labelledby="tb-h">
     <div class="wrap">
@@ -406,9 +411,9 @@
         <p>Nothing gets handed down to a junior team. The three of us have worked together for 20+ years, from Kyocera phones to Verifone terminals to surgical devices.</p>
       </div>
       <div class="tb-grid">
-        <a class="tb" href="#partners"><span class="yrs">30 yrs</span><b>Industrial design</b><span>Concept through production CAD, finishes, and overseas manufacturing.</span></a>
-        <a class="tb" href="#partners"><span class="yrs">25+ yrs</span><b>Human factors</b><span>Usability research and FDA formative and summative studies.</span></a>
-        <a class="tb" href="#partners"><span class="yrs">20 yrs</span><b>Product &amp; UX design</b><span>Interfaces for consumer electronics, healthcare, fintech, and payments.</span></a>
+        <a class="tb feature" href="#partners"><img class="pat" src="/images/patterns/cad-white.svg" alt="" width="155" height="154"><span class="yrs">30 yrs</span><b>Industrial design</b><span>Concept through production CAD, finishes, and overseas manufacturing.</span></a>
+        <a class="tb" href="#partners"><img class="pat" src="/images/patterns/cad-orange.svg" alt="" width="155" height="154"><span class="yrs">25+ yrs</span><b>Human factors</b><span>Usability research and FDA formative and summative studies.</span></a>
+        <a class="tb" href="#partners"><img class="pat" src="/images/patterns/cad-gray.svg" alt="" width="155" height="154"><span class="yrs">20 yrs</span><b>Product &amp; UX design</b><span>Interfaces for consumer electronics, healthcare, fintech, and payments.</span></a>
       </div>
       <a class="tb-more" href="#partners">Meet the team <span aria-hidden="true">&rarr;</span></a>
     </div>
@@ -419,12 +424,14 @@
       <h2 id="dr-h">Two ways to <b>work with us.</b></h2>
       <div class="door-grid">
         <a class="door" href="#vibe-check" data-focus="Vibe Check review">
+          <img class="pat" src="/images/patterns/review-rings.svg" alt="" width="155" height="154">
           <b>Review</b>
           <em>You built it. We make it right.</em>
           <p>Built with AI or by your own team, we assess it the way your users will, then tell you exactly what to fix first.</p>
           <i>Vibe Check, Deep audit, Advisory &rarr;</i>
         </a>
         <a class="door" href="#lifecycle" data-focus="Full product development">
+          <img class="pat" src="/images/patterns/build-blueprint.svg" alt="" width="155" height="154">
           <b>Build</b>
           <em>From idea to launch.</em>
           <p>Research, design, engineering, validation, and manufacturing, led by the partners from first sketch to shelf.</p>

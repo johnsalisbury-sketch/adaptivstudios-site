@@ -1,0 +1,38 @@
+<svg width="155" height="154" viewBox="0 0 155 154" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip-build)">
+<rect width="155" height="154" fill="#F7F7F6"/>
+<path d="M151 0V144" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.2"/>
+<path d="M11 6H155" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.2"/>
+<path d="M139 0V132" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.191"/>
+<path d="M23 18H155" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.191"/>
+<path d="M127 0V120" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.182"/>
+<path d="M35 30H155" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.182"/>
+<path d="M115 0V108" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.173"/>
+<path d="M47 42H155" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.173"/>
+<path d="M103 0V96" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.164"/>
+<path d="M59 54H155" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.164"/>
+<path d="M91 0V84" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.155"/>
+<path d="M71 66H155" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.155"/>
+<path d="M79 0V72" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.146"/>
+<path d="M83 78H155" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.146"/>
+<path d="M67 0V60" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.137"/>
+<path d="M95 90H155" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.137"/>
+<path d="M55 0V48" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.128"/>
+<path d="M107 102H155" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.128"/>
+<path d="M43 0V36" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.119"/>
+<path d="M119 114H155" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.119"/>
+<path d="M31 0V24" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.11"/>
+<path d="M131 126H155" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.11"/>
+<path d="M19 0V12" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.101"/>
+<path d="M140 138H155" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.101"/>
+<rect x="79" y="78" width="24" height="24" fill="#FF5500" fill-opacity="0.0414"/>
+<path d="M79 102V78H103V54H127V6H151V78H127V102H79Z" stroke-width="1.35" stroke="#FF5500" stroke-opacity="0.38"/>
+<path d="M127 54V30M127 6H151M103 54V78" stroke-width="1.05" stroke="#FF5500" stroke-opacity="0.32"/>
+<circle cx="78.9998" cy="102" r="1.7" fill="#FF5500" fill-opacity="0.6"/>
+</g>
+<defs>
+<clipPath id="clip-build">
+<rect width="155" height="154" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,22 @@
+<svg width="155" height="154" viewBox="0 0 155 154" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip-review)">
+<circle cx="125" cy="28" r="9" stroke-width="1.35" stroke="#FF5500" stroke-opacity="0.265"/>
+<circle cx="125" cy="28" r="20" stroke-width="1.15" stroke="#FF5500" stroke-opacity="0.248"/>
+<circle cx="125" cy="28" r="31" stroke-width="1.15" stroke="#FF5500" stroke-opacity="0.231"/>
+<circle cx="125" cy="28" r="42" stroke-width="1.15" stroke="#FF5500" stroke-opacity="0.214"/>
+<circle cx="125" cy="28" r="53" stroke-width="1.15" stroke="#FF5500" stroke-opacity="0.197"/>
+<circle cx="125" cy="28" r="64" stroke-width="1.15" stroke="#FF5500" stroke-opacity="0.18"/>
+<circle cx="125" cy="28" r="75" stroke-width="1.15" stroke="#FF5500" stroke-opacity="0.163"/>
+<circle cx="125" cy="28" r="86" stroke-width="1.15" stroke="#FF5500" stroke-opacity="0.146"/>
+<circle cx="125" cy="28" r="97" stroke-width="1.15" stroke="#FF5500" stroke-opacity="0.129"/>
+<circle cx="125" cy="28" r="108" stroke-width="1.15" stroke="#FF5500" stroke-opacity="0.112"/>
+<circle cx="125" cy="28" r="119" stroke-width="1.15" stroke="#FF5500" stroke-opacity="0.095"/>
+<circle cx="125" cy="28" r="1.7" fill="#FF5500" fill-opacity="0.6"/>
+<path d="M105 28H114M136 28H145M125 8V17M125 39V48" stroke-width="1.15" stroke="#FF5500" stroke-opacity="0.42"/>
+</g>
+<defs>
+<clipPath id="clip-review">
+<rect width="155" height="154" fill="white"/>
+</clipPath>
+</defs>
+</svg>
