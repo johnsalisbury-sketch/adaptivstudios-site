@@ -379,20 +379,35 @@
 
   /* ---------- team band iteration 3: subtle, orange only at the edge ---------- */
   .teamband{background:radial-gradient(ellipse 38% 85% at 100% 100%,rgba(255,85,0,.22) 0%,rgba(255,85,0,.08) 45%,rgba(255,85,0,0) 75%),linear-gradient(119.3deg,#fbfaf9 0%,#fdf6f2 100%)}
-  nav.main a[aria-current]{color:var(--text)}
 
-  /* ---------- services: four disciplines ---------- */
-  .disc-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  .disc{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:clamp(28px,3.2vw,40px)}
-  .disc .kind{color:var(--orange)}
-  .disc h3{font-size:clamp(30px,3vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.05;margin-top:18px}
-  .disc em{display:block;font-style:normal;font-family:var(--display);font-weight:300;font-size:clamp(20px,1.9vw,24px);line-height:1.25;margin-top:8px}
-  .disc p{color:var(--muted);font-size:16px;margin-top:14px;max-width:480px}
-  .disc ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
-  .disc li{font-size:14.5px;padding-left:14px;position:relative}
-  .disc li::before{content:"";position:absolute;left:0;top:11px;width:7px;height:1.5px;background:var(--orange)}
-  @media (max-width:760px){.disc-grid,.disc ul{grid-template-columns:1fr}}
-</style>
+  /* ---------- restructure: proof line + links in the team band ---------- */
+  .tb-cos{margin-top:28px;color:var(--muted);font-size:15px}
+  .tb-links{display:flex;gap:28px;flex-wrap:wrap;margin-top:14px}
+  .tb-links .tb-more{margin-top:0}
+
+  /* ---------- nav: Services dropdown ---------- */
+  nav.main a[aria-current]{color:var(--text)}
+  .dd{position:relative}
+  .dd-top{display:inline-flex;align-items:center;gap:6px}
+  .dd-menu{position:absolute;top:100%;left:-18px;margin-top:14px;min-width:240px;background:#1f1f1f;border:1px solid var(--line);border-radius:4px;padding:10px 0;display:none;flex-direction:column;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  .dd-menu::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+  .dd:hover .dd-menu,.dd:focus-within .dd-menu{display:flex}
+  .dd-menu a{padding:7px 18px;font-size:14.5px}
+  .dd-h{padding:10px 18px 4px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#777}
+  @media (max-width:760px){.dd-menu{position:static;display:flex;margin:0;border:0;box-shadow:none;background:none;padding:0 0 8px 14px;min-width:0}.dd-menu::before{display:none}.dd-top svg{display:none}}
+
+  /* ---------- house style from the team band, applied site-wide ---------- */
+  section.block.dark,.teamband{background:radial-gradient(ellipse 38% 85% at 100% 100%,rgba(255,85,0,.22) 0%,rgba(255,85,0,.08) 45%,rgba(255,85,0,0) 75%),linear-gradient(119.3deg,#fbfaf9 0%,#fdf6f2 100%)}
+  h2 b,.verdict p span,h2 span{color:var(--orange)}
+  .partner,.tier,.dcard,.net,.vibe .panel{background-repeat:no-repeat;background-position:top -1px right -1px;background-size:155px 154px}
+  .partner:nth-child(1),.dcard#industrial-design{background-image:url(/images/patterns/cad-orange.svg)}
+  .partner:nth-child(2){background-image:url(/images/patterns/cad-orange.svg)}
+  .partner:nth-child(3),.dcard#user-experience,.net{background-image:url(/images/patterns/cad-gray.svg)}
+  .dcard#product-design{background-image:url(/images/patterns/build-blueprint.svg)}
+  .dcard#human-factors,.tier,.vibe .panel{background-image:url(/images/patterns/review-rings.svg)}
+  .partner,.dcard,.vibe .panel{background-color:var(--card)}
+  section.dark .partner,section.dark .tier,section.dark .dcard,section.dark form,section.dark .together,.tier{background-color:#fff}
+  </style>
 </head>
 <body>
 
@@ -407,8 +422,7 @@
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M11 17h9"/></svg>
     </button>
     <nav class="main" id="nav">
-      <a class="offer" href="/#vibe-check"><span class="dot" aria-hidden="true"></span>Review</a>
-      <a href="/#lifecycle">Build</a>
+      <div class="dd"><a class="dd-top" href="/services/">Services <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><div class="dd-menu"><span class="dd-h">Ways to work</span><a href="/review/">Review</a><a href="/build/">Build</a><span class="dd-h">Disciplines</span><a href="/services/#industrial-design">Industrial design</a><a href="/services/#user-experience">User experience</a><a href="/services/#product-design">Product design</a><a href="/services/#human-factors">Human factors &amp; usability</a></div></div>
       <a href="/team/" aria-current="page">Team</a>
       <a href="/track-record/">Track record</a>
       <a class="btn" href="/#contact">Start a project</a>
@@ -419,11 +433,10 @@
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1><i>Three disciplines.</i> <i>Twenty years <span>together.</span></i></h1>
-      <p class="lede">Industrial design, human factors, and product design, led by senior partners who have shipped together since Kyocera phones. Full bios are available on request, under NDA if you need one.</p>
+      <h1><i>Three partners.</i> <i>Twenty years <span>together.</span></i></h1>
+      <p class="lede">Industrial design, human factors, and product and UX design, led by senior partners who have shipped together since Kyocera phones. Full bios are available on request, under NDA if you need one.</p>
     </div>
   </section>
-
   <section class="block" id="partners">
     <div class="wrap">
       <div class="head">
@@ -474,46 +487,6 @@
       </div>
     </div>
   </section>
-
-  <section class="block" id="services">
-    <div class="wrap">
-      <div class="head">
-        <div><h2>Services, <b>discipline by discipline.</b></h2></div>
-        <p>Four disciplines under one roof. Bring us in for one, or let them work together on the whole product.</p>
-      </div>
-      <div class="disc-grid">
-        <article class="disc">
-          <div class="kind"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
-          <h3>Industrial design</h3>
-          <em>From sketch to factory.</em>
-          <p>Concept and form development through production CAD, materials and finishes, and the tooling and suppliers that make it real.</p>
-          <ul><li>Concept &amp; form development</li><li>Production CAD</li><li>Color, materials &amp; finish (CMF)</li><li>Design for manufacture (DFM / ODM)</li><li>Factory &amp; supplier management</li><li>Packaging &amp; out-of-box</li></ul>
-        </article>
-        <article class="disc">
-          <div class="kind"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></svg></div>
-          <h3>User experience</h3>
-          <em>How it works, step by step.</em>
-          <p>Research, flows, and interaction design for software, devices, and the AI features inside them, so the product makes sense the first time.</p>
-          <ul><li>User research &amp; flows</li><li>Information architecture</li><li>Interaction design</li><li>Agentic &amp; AI interfaces</li><li>Device &amp; embedded UI</li><li>AI-built product review</li></ul>
-        </article>
-        <article class="disc">
-          <div class="kind"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
-          <h3>Product design</h3>
-          <em>What it looks and feels like.</em>
-          <p>Visual design and design systems that carry one language from the housing to every screen, handed off as working designs and code.</p>
-          <ul><li>UI &amp; visual design</li><li>Design systems</li><li>Prototypes &amp; working code</li><li>Hardware-to-screen design language</li><li>White-label &amp; theming</li><li>Developer handoff</li></ul>
-        </article>
-        <article class="disc">
-          <div class="kind"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></div>
-          <h3>Human factors &amp; usability</h3>
-          <em>Proof that people can use it.</em>
-          <p>Usability research and testing, from quick studies to formative and summative work for FDA submissions, run in a professional lab.</p>
-          <ul><li>Usability testing</li><li>Formative studies</li><li>Summative validation</li><li>FDA human factors (IEC 62366, HE75)</li><li>Use-related risk analysis</li><li>Professional usability lab</li></ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <section class="block" id="network">
     <div class="wrap">
       <div class="head">
@@ -527,7 +500,6 @@
       </div>
     </div>
   </section>
-
   <section class="block dark ctaband">
     <div class="wrap">
       <div class="head" style="margin-bottom:0">
@@ -548,7 +520,6 @@
 </footer>
 
 <script>
-  document.querySelectorAll('.incl .more').forEach(b=>b.addEventListener('click',()=>{const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
   const btn=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
   btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
   nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');btn.setAttribute('aria-expanded',false)}));
