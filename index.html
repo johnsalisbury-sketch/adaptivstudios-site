@@ -379,6 +379,11 @@
 
   /* ---------- team band iteration 3: subtle, orange only at the edge ---------- */
   .teamband{background:radial-gradient(ellipse 38% 85% at 100% 100%,rgba(255,85,0,.22) 0%,rgba(255,85,0,.08) 45%,rgba(255,85,0,0) 75%),linear-gradient(119.3deg,#fbfaf9 0%,#fdf6f2 100%)}
+
+  /* ---------- restructure: proof line + links in the team band ---------- */
+  .tb-cos{margin-top:28px;color:var(--muted);font-size:15px}
+  .tb-links{display:flex;gap:28px;flex-wrap:wrap;margin-top:14px}
+  .tb-links .tb-more{margin-top:0}
 </style>
 </head>
 <body>
@@ -394,10 +399,9 @@
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M11 17h9"/></svg>
     </button>
     <nav class="main" id="nav">
-      <a class="offer" href="#vibe-check"><span class="dot" aria-hidden="true"></span>Vibe Check</a>
-      <a href="#services">Services</a>
-      <a href="#lifecycle">Idea to launch</a>
-      <a href="#partners">Team</a>
+      <a class="offer" href="#vibe-check"><span class="dot" aria-hidden="true"></span>Review</a>
+      <a href="#lifecycle">Build</a>
+      <a href="/team/">Team</a>
       <a href="/track-record/">Track record</a>
       <a class="btn" href="#contact">Start a project</a>
     </nav>
@@ -420,11 +424,12 @@
         <p>Industrial design, human factors, and product design have worked side by side since Kyocera phones, through Verifone terminals, to surgical devices. You skip the part where a new team learns to work together.</p>
       </div>
       <div class="tb-grid">
-        <a class="tb" href="#partners"><img class="pat" src="/images/patterns/cad-orange.svg" alt="" width="155" height="154"><span class="yrs">30 yrs</span><b>Industrial design</b><span>Concept through production CAD, finishes, and overseas manufacturing.</span></a>
-        <a class="tb" href="#partners"><img class="pat" src="/images/patterns/cad-orange.svg" alt="" width="155" height="154"><span class="yrs">25+ yrs</span><b>Human factors</b><span>Usability research and FDA formative and summative studies.</span></a>
-        <a class="tb" href="#partners"><img class="pat" src="/images/patterns/cad-gray.svg" alt="" width="155" height="154"><span class="yrs">20 yrs</span><b>Product &amp; UX design</b><span>Interfaces for consumer electronics, healthcare, fintech, and payments.</span></a>
+        <a class="tb" href="/team/"><img class="pat" src="/images/patterns/cad-orange.svg" alt="" width="155" height="154"><span class="yrs">30 yrs</span><b>Industrial design</b><span>Concept through production CAD, finishes, and overseas manufacturing.</span></a>
+        <a class="tb" href="/team/"><img class="pat" src="/images/patterns/cad-orange.svg" alt="" width="155" height="154"><span class="yrs">25+ yrs</span><b>Human factors</b><span>Usability research and FDA formative and summative studies.</span></a>
+        <a class="tb" href="/team/"><img class="pat" src="/images/patterns/cad-gray.svg" alt="" width="155" height="154"><span class="yrs">20 yrs</span><b>Product &amp; UX design</b><span>Interfaces for consumer electronics, healthcare, fintech, and payments.</span></a>
       </div>
-      <a class="tb-more" href="#partners">Meet the team</a>
+      <p class="tb-cos">Our partners' work includes products for Sony, Motorola, HP, Nokia, Kyocera, Verifone, Intuit, Alcon, and DARPA.</p>
+      <div class="tb-links"><a class="tb-more" href="/team/">Meet the team</a><a class="tb-more" href="/track-record/">See the track record</a></div>
     </div>
   </section>
 
@@ -447,7 +452,7 @@
           <i>Idea to launch &rarr;</i>
         </a>
       </div>
-      <a class="hw" href="#services" data-focus="Industrial design &amp; manufacturing"><b>Hardware or headed for FDA?</b> <span>Both paths cover physical and regulated products: industrial design, DFM, and human factors validation for Class II and III devices.</span> <i aria-hidden="true">&rarr;</i></a>
+      <a class="hw" href="/team/#services" data-focus="Industrial design &amp; manufacturing"><b>Hardware or headed for FDA?</b> <span>Both paths cover physical and regulated products: industrial design, DFM, and human factors validation for Class II and III devices.</span> <i aria-hidden="true">&rarr;</i></a>
     </div>
   </section>
 
@@ -549,35 +554,6 @@
     </div>
   </section>
 
-  <section class="block" id="services">
-    <div class="wrap">
-      <div class="head">
-        <div><h2>Senior craft at <b>startup speed.</b></h2></div>
-        <p>Anyone can now generate an app or print a prototype in an afternoon. Knowing what to keep, how to make it, and whether a real person can use it safely still takes experience. Startups usually can't hire that full-time. That's the gap we fill.</p>
-      </div>
-      <div class="services">
-        <div class="svc">
-          <div class="kind"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></svg><span>Software</span></div>
-          <h3>Product &amp; UX design</h3>
-          <p>From a vibe-coded prototype to a product people trust. We tear it down for flow, hierarchy, and craft, then hand back fixes as working code and designs, not a slide of opinions.</p>
-          <div class="incl"><button type="button" class="more" aria-expanded="false">What's included<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="drawer"><ul><li>AI-built product review</li><li>UX &amp; UI design</li><li>Design systems</li><li>Agentic &amp; AI interfaces</li></ul></div></div>
-        </div>
-        <div class="svc">
-          <div class="kind"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Hardware</span></div>
-          <h3>Industrial design to production</h3>
-          <p>Concept sketches through production CAD, materials and finishes, then shepherding the product through tooling and overseas manufacturing. Led many times, for many companies.</p>
-          <div class="incl"><button type="button" class="more" aria-expanded="false">What's included<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="drawer"><ul><li>Concept &amp; form development</li><li>Production CAD</li><li>Color, materials &amp; finish (CMF)</li><li>Design for manufacture (DFM / ODM)</li><li>Factory &amp; supplier management</li></ul></div></div>
-        </div>
-        <div class="svc">
-          <div class="kind"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><span>People</span></div>
-          <h3>Human factors &amp; validation</h3>
-          <p>Rigorous user testing that shows whether people can actually use what you built, including formative and summative studies for FDA submissions, run in a professional usability lab.</p>
-          <div class="incl"><button type="button" class="more" aria-expanded="false">What's included<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="drawer"><ul><li>Usability testing</li><li>Formative &amp; summative studies</li><li>FDA human factors (IEC 62366, HE75)</li><li>Professional usability lab</li></ul></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="block dark" id="lifecycle">
     <div class="wrap">
       <div class="head">
@@ -593,71 +569,6 @@
         <li><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg><h3>Launch</h3><p>Positioning, marketing, and business development.</p><em>Network</em></li>
         <li><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg><h3>Scale</h3><p>A development team to build and grow the software.</p><em>Network</em></li>
       </ol>
-    </div>
-  </section>
-
-  <section class="block" id="partners">
-    <div class="wrap">
-      <div class="head">
-        <div><h2>Three disciplines. <b>One bench.</b></h2></div>
-        <p>Three senior practitioners who have worked alongside each other for twenty years, from mobile phones to payment terminals to surgical devices. Each project is led by the partner whose discipline it needs.</p>
-      </div>
-      <div class="partners">
-        <article class="partner">
-          <div class="top">
-            <div class="row"><span class="mono-av"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg></span><span class="disc">Partner</span></div>
-            <h3>Industrial Design</h3>
-            <div class="role">30 years of physical product</div>
-            <p>Design director across consumer electronics, mobile computing, payments, smart home, and lighting. Led design teams on three continents and took products from concept through overseas manufacturing.</p>
-            <div class="sig"><b>Built Verifone's design team</b><span>Hired the other two partners and set the design language for a $2B hardware company.</span></div>
-          </div>
-          <div class="foot"><span>Motorola · HP · Verifone</span><em>120+ patents</em></div>
-        </article>
-        <article class="partner">
-          <div class="top">
-            <div class="row"><span class="mono-av"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg></span><span class="disc">Partner</span></div>
-            <h3>Human Factors</h3>
-            <div class="role">25+ years of research &amp; usability</div>
-            <p>Built human factors and UX research practices for medical device and surgical product teams. Designs and moderates formative and summative studies for FDA submissions, from mobile phones to the OR.</p>
-            <div class="sig"><b>Cleared the hardware, found the bug</b><span>A two-country usability study that saved Verifone an estimated $3M.</span></div>
-          </div>
-          <div class="foot"><span>Alcon · Nokia · Verifone</span><em>FDA validation</em></div>
-        </article>
-        <article class="partner">
-          <div class="top">
-            <div class="row"><span class="mono-av"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M10 4v4"></path><path d="M2 8h20"></path><path d="M6 4v4"></path></svg></span><span class="disc">Partner</span></div>
-            <h3>Product &amp; UX Design</h3>
-            <div class="role">20 years of interaction design</div>
-            <p>Principal-level product designer across consumer electronics, healthcare, fintech, and payments. Led UX for a flagship TV line and an early Android phone, and designed medical diagnostic interfaces. Named on 9+ patents.</p>
-            <div class="sig"><b>Took the design language to the screen</b><span>Led Verifone's cross-department UI system, from style guides to white-label retail themes.</span></div>
-          </div>
-          <div class="foot"><span>Sony · Verifone · Intuit</span><em>Sony Presidential Award</em></div>
-        </article>
-      </div>
-      <div class="together">
-        <div class="yrs"><b>20+ yrs</b><span>working together</span></div>
-        <p><b>We've done this as one team before.</b> From Kyocera to Verifone to medical devices, and at Verifone all three built a design practice from scratch. Our work was part of the products and story behind its $3.4B sale.</p>
-        <a class="link" href="/track-record/">See the track record →</a>
-      </div>
-      <div class="worked">
-        <span class="lead">Our partners' work includes products for</span>
-        <ul><li>Sony</li><li>Motorola</li><li>HP</li><li>Nokia</li><li>Kyocera</li><li>Verifone</li><li>Intuit</li><li>Alcon</li><li>DARPA</li></ul>
-        <p>Full partner bios on request, under NDA if you need one.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="network">
-    <div class="wrap">
-      <div class="head">
-        <div><h2>Specialists <b>on call.</b></h2></div>
-        <p>People we've worked with and trust, brought in when a project calls for them and managed by us, so the work holds one standard from first sketch to shelf.</p>
-      </div>
-      <div class="network">
-        <div class="net"><div class="kind"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg><span>Lab</span></div><h3>Usability lab</h3><p>A professional testing facility in San Diego for moderated studies, observation, and validation runs.</p></div>
-        <div class="net"><div class="kind"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></svg><span>Go-to-market</span></div><h3>Marketing &amp; business development</h3><p>Positioning, launch planning, and the partnerships and sales conversations that follow.</p></div>
-        <div class="net"><div class="kind"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg><span>Engineering</span></div><h3>Software development</h3><p>A San Diego development firm to build out and scale the product once the design is proven.</p></div>
-      </div>
     </div>
   </section>
 
