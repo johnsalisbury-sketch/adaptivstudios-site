@@ -325,6 +325,34 @@
   .hero h1 i:first-child{font-weight:300;letter-spacing:-.03em}
   h2{font-weight:300}
   h2 span,h2 b{font-weight:700}
+
+  /* ---------- team band + two doors ---------- */
+  .teamband{background:var(--bg-2);padding:96px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tb-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:48px}
+  .tb-head p{color:var(--muted);max-width:460px}
+  .tb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .tb{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:28px 28px 30px;text-decoration:none;transition:border-color .2s}
+  .tb:hover,.tb:focus-visible{border-color:var(--orange)}
+  .tb .yrs{font-family:var(--display);font-weight:300;font-size:48px;line-height:1;letter-spacing:-.02em;color:var(--orange);margin-bottom:14px}
+  .tb b{font-family:var(--display);font-size:22px;font-weight:600;line-height:1.2}
+  .tb span:not(.yrs){color:var(--muted);font-size:15.5px}
+  .tb-more{display:inline-flex;gap:8px;margin-top:28px;font-weight:600;font-size:16px;text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:3px}
+  .doors{padding:96px 0 24px}
+  .doors h2{margin-bottom:40px}
+  .door-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .door{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:clamp(28px,3.4vw,44px);text-decoration:none;transition:border-color .2s}
+  .door:hover,.door:focus-visible{border-color:var(--orange)}
+  .door b{font-family:var(--display);font-size:clamp(40px,4.4vw,56px);font-weight:700;line-height:1;letter-spacing:-.02em}
+  .door em{font-style:normal;font-family:var(--display);font-weight:300;font-size:clamp(22px,2.2vw,28px);line-height:1.2;margin-top:14px}
+  .door p{color:var(--muted);font-size:16px;margin-top:18px;max-width:440px}
+  .door i{font-style:normal;margin-top:auto;padding-top:28px;font-weight:600;font-size:15px;color:var(--orange-ink)}
+  .hw{display:flex;gap:14px;align-items:baseline;margin-top:24px;padding:20px 24px;border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:4px;text-decoration:none;font-size:15.5px}
+  .hw b{font-weight:600;white-space:nowrap}
+  .hw span{color:var(--muted)}
+  .hw i{font-style:normal;margin-left:auto;color:var(--orange-ink)}
+  section.block.vibe{padding-top:72px}
+  @media (max-width:960px){.tb-head{grid-template-columns:1fr;gap:16px}.tb-grid{grid-template-columns:1fr}}
+  @media (max-width:760px){.door-grid{grid-template-columns:1fr}.teamband,.doors{padding-top:72px}.hw{flex-direction:column;gap:4px}.hw b{white-space:normal}.hw i{display:none}}
 </style>
 </head>
 <body>
@@ -371,16 +399,41 @@
     </div>
   </div>
 
-  <nav class="paths" aria-label="Where are you starting?">
+  <section class="teamband" aria-labelledby="tb-h">
     <div class="wrap">
-      <span class="eyebrow">Where are you starting?</span>
-      <div class="path-grid">
-        <a class="path" href="#vibe-check" data-focus="Vibe Check review"><b>Built it with AI</b><span>It works, but it feels homemade.</span><i>Vibe Check &rarr;</i></a>
-        <a class="path" href="#lifecycle" data-focus="Full product development"><b>Starting from scratch</b><span>An idea, a sketch, or a blank sheet.</span><i>Idea to launch &rarr;</i></a>
-        <a class="path" href="#services" data-focus="Industrial design &amp; manufacturing"><b>Physical or regulated product</b><span>Hardware, medical, or headed for FDA.</span><i>Hardware &amp; human factors &rarr;</i></a>
+      <div class="tb-head">
+        <h2 id="tb-h">Senior partners <b>lead every project.</b></h2>
+        <p>Nothing gets handed down to a junior team. The three of us have worked together for 20+ years, from Kyocera phones to Verifone terminals to surgical devices.</p>
       </div>
+      <div class="tb-grid">
+        <a class="tb" href="#partners"><span class="yrs">30 yrs</span><b>Industrial design</b><span>Concept through production CAD, finishes, and overseas manufacturing.</span></a>
+        <a class="tb" href="#partners"><span class="yrs">25+ yrs</span><b>Human factors</b><span>Usability research and FDA formative and summative studies.</span></a>
+        <a class="tb" href="#partners"><span class="yrs">20 yrs</span><b>Product &amp; UX design</b><span>Interfaces for consumer electronics, healthcare, fintech, and payments.</span></a>
+      </div>
+      <a class="tb-more" href="#partners">Meet the team <span aria-hidden="true">&rarr;</span></a>
     </div>
-  </nav>
+  </section>
+
+  <section class="doors" aria-labelledby="dr-h">
+    <div class="wrap">
+      <h2 id="dr-h">Two ways to <b>work with us.</b></h2>
+      <div class="door-grid">
+        <a class="door" href="#vibe-check" data-focus="Vibe Check review">
+          <b>Review</b>
+          <em>You built it. We make it right.</em>
+          <p>Built with AI or by your own team, we assess it the way your users will, then tell you exactly what to fix first.</p>
+          <i>Vibe Check, Deep audit, Advisory &rarr;</i>
+        </a>
+        <a class="door" href="#lifecycle" data-focus="Full product development">
+          <b>Build</b>
+          <em>From idea to launch.</em>
+          <p>Research, design, engineering, validation, and manufacturing, led by the partners from first sketch to shelf.</p>
+          <i>Idea to launch &rarr;</i>
+        </a>
+      </div>
+      <a class="hw" href="#services" data-focus="Industrial design &amp; manufacturing"><b>Hardware or headed for FDA?</b> <span>Both paths cover physical and regulated products: industrial design, DFM, and human factors validation for Class II and III devices.</span> <i aria-hidden="true">&rarr;</i></a>
+    </div>
+  </section>
 
   <section class="block vibe" id="vibe-check" aria-labelledby="vc-h">
     <div class="wrap">
@@ -655,7 +708,7 @@
   });
 
   // starting-path cards pre-select the form's focus
-  document.querySelectorAll('.path[data-focus]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('f-focus').value=a.dataset.focus}));
+  document.querySelectorAll('[data-focus]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('f-focus').value=a.dataset.focus}));
   // "Request a review" pre-selects the deeper tiers
   document.getElementById('rv-book').addEventListener('click',()=>{document.getElementById('f-focus').value='Deep audit or advisory'});
 
