@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Gut Pick</title>
+<meta name="description" content="Gut Pick is a one-thumb game: two designs fill the screen and you tap the one you like. After each tap the halves resize to show a simulated crowd vote. Ten quick rounds of posters, logos, chairs and covers end in a taste type, a wall of your picks and the preference data your taps made. Also: this or that, hot or not for design, A/B taste test.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Gut Pick">
+<meta property="og:description" content="Ten quick design choices. One taste type.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display&family=Rethink+Sans:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#fff);--dim:light-dark(#595959,#b4b4b4);--line:light-dark(#ddd,#383838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 "Rethink Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.go{background:var(--ink);color:var(--bg);font-weight:700;min-height:48px;padding:0 24px;border-radius:24px}
+:focus-visible{outline:4px solid #2f7bff;outline-offset:-4px}
+[hidden]{display:none!important}
+.an{font-family:Anton,Impact,sans-serif}.dm{font-family:"DM Serif Display",Georgia,serif}.rs{font-family:"Rethink Sans",system-ui,sans-serif;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#play{height:100%;min-height:500px;display:flex;flex-direction:column}
+#top{padding:12px 16px 10px}
+#dots{display:flex;gap:4px;margin-bottom:10px}
+#dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}#dots i.on{background:var(--ink)}
+h1{font-size:clamp(22px,6vw,32px);line-height:1.1;font-weight:800;margin:0;letter-spacing:-.02em}
+#duel{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px}
+.card{flex:50 1 0;position:relative;padding:0;overflow:hidden;transition:flex-grow .45s cubic-bezier(.2,.9,.3,1)}
+.card svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.card b{position:absolute;right:12px;top:12px;background:#111;color:#fff;border-radius:22px;padding:5px 15px;font-size:24px;font-weight:800;opacity:0}
+.seen .card b{opacity:1}.card.me b{background:#fff;color:#111}
+#foot{min-height:92px;padding:12px 16px;display:flex;gap:14px;align-items:center;justify-content:space-between}
+#say{margin:0;font-size:15px;line-height:1.35;max-width:60ch}
+#foot .go{flex:none}
+@media(min-width:640px){#duel{flex-direction:row}#top,#foot{padding-inline:28px}}
+</style>
+<main id="play">
+<div id="top"><div id="dots" aria-hidden="true"></div><h1 id="ask">Which poster would stop you?</h1></div>
+<div id="duel"></div>
+<div id="foot"><p id="say" aria-live="polite">Tap the one you like. Don’t think.</p><button class="go" id="next" hidden>Next</button></div>
+</main>
+<style>
+#end h2{font-size:21px;line-height:1.2;margin:0 0 14px;font-weight:800}
+#wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#wall div{aspect-ratio:10/7}#wall svg{width:100%;height:100%;display:block}
+.in{max-width:860px;margin:auto;padding:24px 16px 40px}
+#type{font-size:clamp(38px,11vw,64px);line-height:1}#blurb{font-size:18px;margin:10px 0 28px;max-width:50ch}
+.ax{display:grid;grid-template-columns:1fr 1fr;font-weight:700;margin-bottom:16px}.ax span:nth-child(2){text-align:right}
+.ax u{grid-column:1/3;display:flex;gap:4px;margin-top:6px}.ax i{flex:1;height:16px;background:var(--line)}.ax i.l{background:#ff3d1f}.ax i.r{background:#2f5bff}
+#facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:32px 0;padding:0}
+#facts strong{display:block;font-size:clamp(28px,8vw,44px);line-height:1.1;font-weight:800}#facts div{font-size:14px;line-height:1.3}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:9px 6px 9px 0;border-bottom:1px solid var(--line)}td:nth-child(n+3),th:nth-child(n+3){text-align:right}
+.note{color:var(--dim);font-size:14px;margin:16px 0 24px;max-width:62ch}
+</style>
+<main id="end" hidden><div id="wall"></div><div class="in">
+<h1 id="type" tabindex="-1" style="outline:0"></h1><p id="blurb"></p><div id="axes"></div><div id="facts"></div>
+<h2>What your taps recorded</h2>
+<table><thead><tr><th>Pair</th><th>You picked</th><th>Time</th><th>Crowd</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note">This is the part a brand or AI lab would pay for: a clear choice between two takes on one idea, plus a repeat to catch random tapping. Crowd votes here are made up for the demo. Nothing you tap leaves this device.</p>
+<button class="go" id="again">Play again</button></div></main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const S=(bg,s)=>({bg,s:`<svg viewBox="0 0 400 280" aria-hidden="true">${s}</svg>`});
+const R=(x,y,w,h,f,r=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`;
+const C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const P=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
+const T=(x,y,z,f,t,c='rs',e='')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${f}" class="${c}" ${e}>${t}</text>`;
+const L=(d,s,w=6)=>P(d,'none',`stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`);
+const fit=w=>`textLength="${w}" lengthAdjust="spacingAndGlyphs"`;
+const player=(bg,c,k,a,r)=>S(bg,R(96,28,220,232,'#0003',r)+R(88,20,220,232,c,r)+R(108,40,180,104,a,r*.6)+(r?C(198,92,36,bg)+C(198,92,12,c):P('M162 128V56h72z',bg)+P('M234 56v72h-72z',c))
+ +T(108,168,16,k,'Slow Weather')+R(108,178,180,5,k+'33',r/8)+R(108,178,76,5,k,r/8)+(r?C(198,216,23,k):R(175,193,46,46,k))+P('M191 205v22l18-11z',c)
+ +(r?C(137,216,12,a)+C(259,216,12,a):R(125,204,24,24,a)+R(247,204,24,24,a)));
+const land=(a,b,c,d,e,f)=>S(a,C(272,104,54,b)+P('M-200 172Q-60 92 90 158T400 130 620 160V480H-200z',c)+P('M-200 214Q20 150 180 206T620 190V480H-200z',d)+P('M-200 262Q100 210 260 250T620 240V480H-200z',e)+P('M84 206V128l22 78z',f)+P('M78 206V142l-20 64z',f)+R(50,206,64,7,f,3));
+const col=['#ff3d1f','#111','#2f5bff','#ffc81f'];
+const gig=w=>{let s='';for(let i=0;i<15;i++){let x=92+i%5*54,y=62+(i/5|0)*62,j=i*37%11-5,k=i*53%13-6,z=w?14+i*29%24:20;if(w){x+=j*9;y+=k*6}
+ s+=`<g transform="translate(${x} ${y}) rotate(${w?i*71%180:0})">${i%3==0?C(0,0,z,col[i%4]):i%3==1?R(-z,-z,2*z,2*z,col[i%4]):P(`M${-z} ${z}L0 ${-z} ${z} ${z}z`,col[i%4])}</g>`}
+ return S('#f3f3f3',s+T(w?32:72,w?262:254,30,'#111','FOUR ROOMS LIVE','an',w?'transform="rotate(-8 60 262)"':''))};
+const pic=(x,y,w,h,f,g,t=0)=>`<g transform="rotate(${t} ${x+w/2} ${y+h/2})">${R(x+4,y+6,w,h,'#0003')+R(x,y,w,h,f)+R(x+6,y+6,w-12,h-12,'#fff')+R(x+12,y+12,w-24,h-24,g)+C(x+w/2,y+h/2,Math.min(w,h)/5,f)}</g>`;
+const sofa=R(90,216,220,44,'#26324f',14)+R(76,206,34,54,'#1b2540',12)+R(290,206,34,54,'#1b2540',12)+R(-300,268,1000,6,'#0002');
+const tulip=(x,y,f,t=0,h=150)=>`<g transform="rotate(${t} ${x} 262)">${L(`M${x} 250V${y+20}`,'#1f7a43',5)+P(`M${x} ${y+h*.5}q26-16 24-44q-22 8-24 44`,'#2c9a57')+P(`M${x-18} ${y-16}l9 10 9-16 9 16 9-10v22a18 18 0 0 1-36 0z`,f)}</g>`;
+const daisy=(x,y,f,t)=>`<g transform="rotate(${t} ${x} 262)">${L(`M${x} 250V${y}`,'#1f7a43',4)}${[0,60,120].map(a=>`<ellipse cx="${x}" cy="${y}" rx="25" ry="8" fill="${f}" transform="rotate(${a} ${x} ${y})"/>`).join('')}${C(x,y,8,'#ffc81f')}</g>`;
+const vase=R(146,196,108,74,'#fff',10)+R(224,196,30,74,'#0001',10)+R(146,212,108,10,'#2f5bff');
+// a = left trait of its axis, b = right trait; p = simulated crowd % for a
+const D=[
+{n:'Poster',ax:0,p:64,q:'Which poster would stop you?',t:'Same event, same two words. Only the volume changed.',an:'Shouting',bn:'Whispering',
+ a:S('#ff3d1f',C(330,64,84,'#111')+C(306,52,66,'#ff3d1f')+T(20,146,128,'#ffe14a','NIGHT','an',fit(360))+T(20,266,128,'#fff','MARKET','an',fit(360))),
+ b:S('#dfe7ea',C(318,74,17,'#ff3d1f')+L('M318 -200V57','#26343a',1.5)+L('M318 91v16','#ff3d1f',2)+T(34,232,20,'#26343a','Night market')+T(34,252,13,'#4d5d64','Fridays, from seven'))},
+{n:'Bakery logo',ax:1,p:71,q:'Whose bread do you want?',t:'One loaf, two ways: curves against corners.',an:'Round loaf',bn:'Angular loaf',
+ a:S('#ffc3cf',P('M92 164C78 96 136 58 200 58s122 38 108 106c-6 28-210 28-216 0z','#a8321e')+L('M146 92q22 18 14 50M194 84q22 20 14 58M242 90q22 18 14 52','#ffc3cf',10)+T(200,244,52,'#a8321e','crumb','dm','text-anchor="middle"')),
+ b:S('#1d3fc4',P('M92 180V112l48-48h120l48 48v68z','#ffd43b')+P('M260 64l48 48v68h-48z','#f0a91c')+P('M134 148l30-60h14l-30 60zM184 148l30-60h14l-30 60z','#1d3fc4')+T(200,240,44,'#ffd43b','CRUMB','an','text-anchor="middle" letter-spacing="6"'))},
+{n:'Music player',ax:1,p:77,q:'Which one do you press play on?',t:'Same layout, different corners. A real test would lock the colour too.',an:'Soft corners',bn:'Hard corners',
+ a:player('#ffb92e','#fff','#3b2300','#ff7a59',30),b:player('#0b7a75','#eafff9','#06302e','#ff5c8a',0)},
+{n:'Gig poster',ax:2,p:46,q:'Which gig sounds better?',t:'Same fifteen shapes. One set was spilled, one was filed.',an:'Scattered',bn:'On a grid',a:gig(1),b:gig(0)},
+{n:'Landscape',ax:0,p:58,q:'Where would you rather be?',t:'One drawing, two palettes. This pair only asks about colour.',an:'Vivid',bn:'Muted',
+ a:land('#ff7a1a','#ffe83b','#ff2e7e','#8a1fc4','#2b0f8a','#fff'),b:land('#d5dcd9','#f3ead9','#a9b9b8','#849a9a','#5c7377','#f7f5ef')},
+{n:'Chair',ax:1,p:55,q:'Which chair are you sitting in?',t:'Both hold one tired person. The outline does the persuading.',an:'Curved chair',bn:'Straight chair',
+ a:S('#f7a38a',`<ellipse cx="200" cy="258" rx="92" ry="9" fill="#0002"/>`+L('M200 200v50M160 254q40-14 80 0','#222',8)+P('M112 120C104 46 152 18 200 18s96 28 88 102c-4 60-40 88-88 88s-84-28-88-88z','#fff')+P('M134 116c-4-52 28-76 66-76s70 24 66 76c-2 40-30 64-66 64s-64-24-66-64z','#b3202a')+P('M138 138q62-30 124 0c-8 30-32 42-62 42s-54-12-62-42z','#e23b3f')),
+ b:S('#2d5fa8',P('M100 262h210l24 8H116z','#0002')+P('M128 34h26l22 128h-26z','#f2b441')+P('M154 34h10l22 128h-10z','#c98318')+P('M142 150h142v20H142z','#f2b441')+P('M142 170h142v10H142z','#c98318')+P('M150 180h12l-16 84h-12zM264 180h12l12 84h-12z','#15294a')+P('M176 112h112v10H176zM276 122h12v30h-12z','#15294a'))},
+{n:'Gallery wall',ax:2,p:52,q:'Whose living room is it?',t:'Same sofa, same kind of frames. One wall was planned with a ruler.',an:'Salon hang',bn:'Straight row',
+ a:S('#7fc9b5',pic(66,20,72,92,'#111','#ff9d7a',-3)+pic(150,10,104,66,'#b3202a','#ffd43b',2)+pic(266,26,62,62,'#26324f','#9fd0ff',-4)+pic(150,88,58,72,'#26324f','#ffc3cf',-2)+pic(220,98,84,92,'#111','#2f5bff',3)+pic(84,124,56,62,'#b3202a','#cfe8b0',4)+pic(314,102,44,56,'#b3202a','#ffd43b',-3)+sofa),
+ b:S('#e4b84f',pic(70,66,74,96,'#111','#ff9d7a')+pic(163,66,74,96,'#111','#9fd0ff')+pic(256,66,74,96,'#111','#ffc3cf')+sofa)},
+{n:'Book cover',ax:0,p:41,q:'Which book do you pick up?',t:'One sells you the title. One sells you the silence.',an:'Giant title',bn:'Tiny swimmer',
+ a:S('#0a4dff',T(22,100,92,'#fff','THE LONG','an',fit(356))+T(22,236,140,'#ff7a1a','SWIM','an',fit(356))+P('M-200 236q25-18 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0V480H-200z','#03206e')),
+ b:S('#8fd3dc',P('M-200 -200H620V70Q300 40 -200 84z','#c4ebee')+L('M262 172q-60 24-130 30M262 180q-50 34-118 44','#fff8',2)+C(268,174,7,'#c2452d')+L('M275 178q14 4 26 1M272 170l10-12','#8a3a24',5)+T(34,44,19,'#0f4650','The Long Swim','dm'))},
+{rep:1},
+{n:'Flowers',ax:2,p:68,q:'Which bunch do you take home?',t:'A handful from a field, or three from a florist.',an:'Wild bunch',bn:'Three tulips',
+ a:S('#ffd84a',daisy(176,70,'#fff',-34)+tulip(188,66,'#e23b3f',-16)+daisy(200,46,'#ff8fb0',-4)+tulip(206,84,'#ff7a1a',13)+daisy(214,64,'#fff',28)+tulip(216,96,'#b02a8f',40)+daisy(184,104,'#ff8fb0',-50)+vase),
+ b:S('#f08fb0',tulip(168,74,'#b3202a')+tulip(200,74,'#b3202a')+tulip(232,74,'#b3202a')+vase)}];
+D[8]={...D[1],rep:1,q:'Quick, whose bread?'};
+const AX=[['Loud','Soft'],['Curved','Straight'],['Wild','Tidy']];
+const TY={'000':['Carnival','You like it big, round and slightly out of control. Restraint is for other people.'],'001':['Candy Shop','Bright and bouncy, but every jar is in its place.'],'010':['Fly Poster','Loud, sharp and pasted up crooked. You notice things with an edge.'],'011':['Traffic Sign','Bold shapes, hard lines, zero confusion. You like design that says it once.'],'100':['River Stone','Soft colour, soft edges, nothing too arranged. You trust things that look found.'],'101':['Porcelain','Quiet, curved and carefully placed. You spot a clumsy corner from across the room.'],'110':['Pencil Sketch','Understated and angular, with the loose ends left in. You like seeing the thinking.'],'111':['Museum Label','Quiet, straight and exactly level. You have opinions about margins.']};
+const KEY='gutpick1';let st,t0,lock=0;
+const fresh=()=>{const f=D.map(()=>Math.random()<.5?1:0);f[8]=1-f[1];return{i:0,f,p:[]}};
+const ok=s=>s&&Array.isArray(s.p)&&Array.isArray(s.f)&&s.f.length===10&&s.i>=0&&s.i<=10&&s.p.length>=s.i;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+function draw(){
+ const done=st.i>9;$('play').hidden=done;$('end').hidden=!done;if(done)return finish();
+ const d=D[st.i],o=st.f[st.i]?['b','a']:['a','b'];
+ $('ask').textContent=d.q;
+ $('dots').innerHTML=D.map((_,i)=>`<i class="${i<=st.i?'on':''}"></i>`).join('');
+ $('duel').className='';
+ $('duel').innerHTML=o.map(k=>`<button class="card" data-k="${k}" aria-label="${d[k+'n']}" style="background:${d[k].bg}">${d[k].s}<b></b></button>`).join('');
+ $('next').hidden=true;$('say').textContent=st.i?'Tap the one you like.':'Tap the one you like. Don’t think.';
+ t0=performance.now();if(st.p[st.i])reveal();
+}
+function reveal(){
+ const d=D[st.i],k=st.p[st.i].k;$('duel').className='seen';
+ for(const c of document.querySelectorAll('.card')){const v=c.dataset.k==='a'?d.p:100-d.p;c.style.flexGrow=v;c.classList.toggle('me',c.dataset.k===k);c.lastChild.textContent=v+'%'+(c.dataset.k===k?' you':'')}
+ const v=k==='a'?d.p:100-d.p;
+ $('say').textContent=d.rep?(st.p[1].k===k?'You saw this pair before, flipped, and picked the same one. Trustworthy taps.':'You saw this pair before, flipped, and changed your mind. This is how random tapping gets caught.'):(v>=50?'You’re with the crowd. ':'You’re the rebel. ')+d.t+(st.i?'':' (Votes are simulated.)');
+ $('next').hidden=false;$('next').textContent=st.i===9?'See my taste':'Next';
+}
+function pick(k){if(st.p[st.i]){next();return}
+ st.p[st.i]={k,t:Math.min(99,(performance.now()-t0)/1000)};lock=performance.now()+350;save();reveal()}
+function next(){if(performance.now()<lock||!st.p[st.i])return;lock=performance.now()+200;st.i++;save();draw();if(st.i>9){scrollTo(0,0);$('type').focus({preventScroll:true})}}
+function finish(){
+ const own=D.map((d,i)=>({d,i,...st.p[i]})).filter(r=>!r.d.rep);
+ const n=[0,1,2].map(a=>own.filter(r=>r.d.ax===a&&r.k==='a').length);
+ const [name,txt]=TY[n.map(x=>x>1?0:1).join('')];
+ const won=r=>r.k==='a'?r.d.p:100-r.d.p,same=st.p[1].k===st.p[8].k;
+ const avg=st.p.reduce((s,r)=>s+r.t,0)/10;
+ $('wall').innerHTML=own.map(r=>`<div style="background:${r.d[r.k].bg}">${r.d[r.k].s}</div>`).join('');
+ $('type').textContent=name;$('blurb').textContent=txt;
+ $('axes').innerHTML=AX.map((a,x)=>`<div class="ax"><span>${a[0]} ${n[x]}</span><span>${3-n[x]} ${a[1]}</span><u>${[0,1,2].map(j=>`<i class="${j<n[x]?'l':'r'}"></i>`).join('')}</u></div>`).join('');
+ $('facts').innerHTML=`<div><strong>${own.filter(r=>won(r)>=50).length}/9</strong>picks matched the crowd</div><div><strong>${avg.toFixed(1)}s</strong>average time to decide</div><div><strong>${same?'Yes':'No'}</strong>${same?'same answer on the repeat':'changed on the repeat'}</div>`;
+ $('rows').innerHTML=D.map((d,i)=>{const r=st.p[i];return`<tr><td>${d.n}${d.rep?' (repeat)':''}</td><td>${d[r.k+'n']}</td><td>${r.t.toFixed(1)}s</td><td>${won({d,k:r.k})}%</td></tr>`}).join('');
+}
+$('duel').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)pick(c.dataset.k)});
+$('next').addEventListener('click',next);
+$('again').addEventListener('click',()=>{st=fresh();save();draw();scrollTo(0,0)});
+addEventListener('keydown',e=>{if(st.i>9||e.repeat)return;const n={ArrowLeft:0,ArrowUp:0,ArrowRight:1,ArrowDown:1}[e.key];if(n===undefined)return;e.preventDefault();pick(document.querySelectorAll('.card')[n].dataset.k)});
+const start=d=>{let s=d;if(!ok(s))try{s=JSON.parse(localStorage.getItem(KEY))}catch{}st=ok(s)?s:fresh();draw()};
+const h=window.claude?.hot;h?.snapshot?.(()=>st);
+h?.ready?h.ready(start):start(h?.data);
+}
+</script></body></html>
